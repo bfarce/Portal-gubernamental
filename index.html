@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gobierno de Colombia - Portal Oficial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0047ab;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ffcd00;
+            --text-color: #333;
+            --background-color: #fff;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-size: 16px;
+            --line-height: 1.6;
+        }
+
+        /* Estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            color: var(--text-color);
+            background-color: var(--background-color);
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            margin-right: 15px;
+        }
+
+        .site-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a:focus {
+            background-color: rgba(255,255,255,0.2);
+            outline: none;
+        }
+
+        .accessibility-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .accessibility-toggle:hover, .accessibility-toggle:focus {
+            background-color: rgba(255,255,255,0.2);
+            outline: none;
+        }
+
+        /* Main content */
+        .hero {
+            background: linear-gradient(rgba(0, 71, 171, 0.8), rgba(0, 71, 171, 0.9)), url('https://images.unsplash.com/photo-1583324113626-70df0f4deaab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .service-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Panel de accesibilidad */
+        .accessibility-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            overflow-y: auto;
+            transition: right 0.3s ease;
+            z-index: 1000;
+        }
+
+        .accessibility-panel.active {
+            right: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .panel-header h2 {
+            color: var(--primary-color);
+        }
+
+        .close-panel {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-panel:hover, .close-panel:focus {
+            color: #333;
+            outline: none;
+        }
+
+        .setting-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .setting-group h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .color-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .color-option.selected {
+            border-color: var(--primary-color);
+        }
+
+        .font-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .font-option {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .font-option.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .preset-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .preset-option {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .preset-option.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .preview-section {
+            margin-top: 2rem;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: var(--secondary-color);
+        }
+
+        .preview-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .preview-content {
+            padding: 1rem;
+            background-color: white;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn:hover, .btn:focus {
+            opacity: 0.9;
+            outline: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Estilos para alto contraste */
+        .high-contrast {
+            --text-color: #fff;
+            --background-color: #000;
+            --primary-color: #ffff00;
+            --secondary-color: #333;
+        }
+
+        /* Estilos para visión reducida */
+        .low-vision {
+            --font-size: 20px;
+            --text-color: #000;
+            --background-color: #ffffcc;
+        }
+
+        /* Estilos para dislexia */
+        .dyslexia-friendly {
+            --font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            --line-height: 1.8;
+        }
+
+        /* Skip link para accesibilidad */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 10px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 1001;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .accessibility-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link para teclado -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Colombia.svg/200px-Flag_of_Colombia.svg.png" alt="Bandera de Colombia" class="logo">
+            <div class="site-title">Gobierno de Colombia</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Servicios</a></li>
+                <li><a href="#">Noticias</a></li>
+                <li><a href="#">Transparencia</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+        <button class="accessibility-toggle" aria-label="Abrir panel de accesibilidad">
+            <i class="fas fa-universal-access"></i> Accesibilidad
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Portal Oficial del Gobierno de Colombia</h1>
+        <p>Servicios, información y recursos para todos los colombianos</p>
+        <button class="btn btn-primary">Conoce nuestros servicios</button>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content" class="content">
+        <h2>Servicios Ciudadanos</h2>
+        <p>Encuentra todos los servicios que el Gobierno de Colombia pone a tu disposición.</p>
+        
+        <div class="services">
+            <div class="service-card">
+                <i class="fas fa-id-card"></i>
+                <h3>Registro Civil</h3>
+                <p>Trámites de registro civil, cedulación y documentos de identidad.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-stethoscope"></i>
+                <h3>Salud</h3>
+                <p>Información sobre el sistema de salud, citas médicas y servicios.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Educación</h3>
+                <p>Recursos educativos, becas y programas de formación.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-home"></i>
+                <h3>Vivienda</h3>
+                <p>Programas de vivienda, subsidios y créditos hipotecarios.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>Subsidios</h3>
+                <p>Información sobre subsidios y ayudas del gobierno.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-balance-scale"></i>
+                <h3>Justicia</h3>
+                <p>Servicios jurídicos, asesoría legal y acceso a la justicia.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Gobierno de Colombia &copy; 2025. Todos los derechos reservados.</p>
+        <p>Bogotá D.C., Colombia</p>
+    </footer>
+
+    <!-- Overlay para cerrar panel -->
+    <div class="overlay"></div>
+
+    <!-- Panel de Accesibilidad -->
+    <div class="accessibility-panel">
+        <div class="panel-header">
+            <h2><i class="fas fa-universal-access"></i> Panel de Accesibilidad</h2>
+            <button class="close-panel" aria-label="Cerrar panel de accesibilidad">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="setting-group">
+            <h3>Color de Fondo</h3>
+            <div class="color-options" id="background-colors">
+                <div class="color-option selected" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                <div class="color-option" style="background-color: #ffffcc;" data-color="#ffffcc"></div>
+                <div class="color-option" style="background-color: #000000;" data-color="#000000"></div>
+                <div class="color-option" style="background-color: #1a237e;" data-color="#1a237e"></div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <h3>Color de Texto</h3>
+            <div class="color-options" id="text-colors">
+                <div class="color-option selected" style="background-color: #333333;" data-color="#333333"></div>
+                <div class="color-option" style="background-color: #000000;" data-color="#000000"></div>
+                <div class="color-option" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                <div class="color-option" style="background-color: #ffeb3b;" data-color="#ffeb3b"></div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <h3>Tamaño de Fuente</h3>
+            <div class="font-options" id="font-sizes">
+                <div class="font-option" data-size="14px">Pequeño</div>
+                <div class="font-option selected" data-size="16px">Mediano</div>
+                <div class="font-option" data-size="18px">Grande</div>
+                <div class="font-option" data-size="20px">Extra Grande</div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <h3>Tipografía</h3>
+            <div class="font-options" id="font-families">
+                <div class="font-option selected" data-font="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Estándar</div>
+                <div class="font-option" data-font="'Arial', sans-serif">Arial</div>
+                <div class="font-option" data-font="'Times New Roman', serif">Times</div>
+                <div class="font-option" data-font="'Comic Sans MS', cursive">Dyslexia Friendly</div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <h3>Opciones Predefinidas</h3>
+            <div class="preset-options" id="presets">
+                <div class="preset-option selected" data-preset="default">Por Defecto</div>
+                <div class="preset-option" data-preset="high-contrast">Alto Contraste</div>
+                <div class="preset-option" data-preset="low-vision">Visión Reducida</div>
+                <div class="preset-option" data-preset="dyslexia-friendly">Dislexia</div>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <h3>Vista Previa</h3>
+            <div class="preview-content" id="preview-content">
+                <p>Este es un texto de ejemplo para que puedas ver cómo se verá el contenido con las configuraciones seleccionadas.</p>
+                <p>Puedes ajustar los colores, tamaño de fuente y tipografía hasta que encuentres la combinación que mejor se adapte a tus necesidades.</p>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="apply-changes">Aplicar Cambios</button>
+            <button class="btn btn-secondary" id="reset-changes">Restablecer</button>
+        </div>
+    </div>
+
+    <script>
+        // Elementos del DOM
+        const accessibilityToggle = document.querySelector('.accessibility-toggle');
+        const accessibilityPanel = document.querySelector('.accessibility-panel');
+        const closePanel = document.querySelector('.close-panel');
+        const overlay = document.querySelector('.overlay');
+        const applyButton = document.getElementById('apply-changes');
+        const resetButton = document.getElementById('reset-changes');
+        const previewContent = document.getElementById('preview-content');
+        
+        // Elementos de configuración
+        const bgColorOptions = document.querySelectorAll('#background-colors .color-option');
+        const textColorOptions = document.querySelectorAll('#text-colors .color-option');
+        const fontSizeOptions = document.querySelectorAll('#font-sizes .font-option');
+        const fontFamilyOptions = document.querySelectorAll('#font-families .font-option');
+        const presetOptions = document.querySelectorAll('#presets .preset-option');
+        
+        // Variables para almacenar configuraciones
+        let currentSettings = {
+            backgroundColor: '#ffffff',
+            textColor: '#333333',
+            fontSize: '16px',
+            fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+            preset: 'default'
+        };
+
+        // Abrir panel de accesibilidad
+        accessibilityToggle.addEventListener('click', () => {
+            accessibilityPanel.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Cerrar panel de accesibilidad
+        closePanel.addEventListener('click', () => {
+            accessibilityPanel.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        overlay.addEventListener('click', () => {
+            accessibilityPanel.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Seleccionar color de fondo
+        bgColorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                bgColorOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                currentSettings.backgroundColor = option.getAttribute('data-color');
+                updatePreview();
+            });
+        });
+
+        // Seleccionar color de texto
+        textColorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                textColorOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                currentSettings.textColor = option.getAttribute('data-color');
+                updatePreview();
+            });
+        });
+
+        // Seleccionar tamaño de fuente
+        fontSizeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                fontSizeOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                currentSettings.fontSize = option.getAttribute('data-size');
+                updatePreview();
+            });
+        });
+
+        // Seleccionar tipografía
+        fontFamilyOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                fontFamilyOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                currentSettings.fontFamily = option.getAttribute('data-font');
+                updatePreview();
+            });
+        });
+
+        // Seleccionar opción predefinida
+        presetOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                presetOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                currentSettings.preset = option.getAttribute('data-preset');
+                applyPreset(currentSettings.preset);
+            });
+        });
+
+        // Aplicar cambios al sitio
+        applyButton.addEventListener('click', () => {
+            document.documentElement.style.setProperty('--background-color', currentSettings.backgroundColor);
+            document.documentElement.style.setProperty('--text-color', currentSettings.textColor);
+            document.documentElement.style.setProperty('--font-size', currentSettings.fontSize);
+            document.documentElement.style.setProperty('--font-family', currentSettings.fontFamily);
+            
+            // Aplicar clases de preset
+            document.body.classList.remove('high-contrast', 'low-vision', 'dyslexia-friendly');
+            if (currentSettings.preset !== 'default') {
+                document.body.classList.add(currentSettings.preset);
+            }
+            
+            // Guardar configuración en localStorage
+            localStorage.setItem('accessibilitySettings', JSON.stringify(currentSettings));
+            
+            // Cerrar panel
+            accessibilityPanel.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Mostrar mensaje de confirmación
+            alert('Configuración de accesibilidad aplicada correctamente');
+        });
+
+        // Restablecer cambios
+        resetButton.addEventListener('click', () => {
+            resetToDefault();
+        });
+
+        // Actualizar vista previa
+        function updatePreview() {
+            previewContent.style.backgroundColor = currentSettings.backgroundColor;
+            previewContent.style.color = currentSettings.textColor;
+            previewContent.style.fontSize = currentSettings.fontSize;
+            previewContent.style.fontFamily = currentSettings.fontFamily;
+            previewContent.style.lineHeight = currentSettings.fontSize === '20px' ? '1.8' : '1.6';
+        }
+
+        // Aplicar preset
+        function applyPreset(preset) {
+            switch(preset) {
+                case 'default':
+                    currentSettings.backgroundColor = '#ffffff';
+                    currentSettings.textColor = '#333333';
+                    currentSettings.fontSize = '16px';
+                    currentSettings.fontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+                    break;
+                case 'high-contrast':
+                    currentSettings.backgroundColor = '#000000';
+                    currentSettings.textColor = '#ffffff';
+                    currentSettings.fontSize = '18px';
+                    currentSettings.fontFamily = "'Arial', sans-serif";
+                    break;
+                case 'low-vision':
+                    currentSettings.backgroundColor = '#ffffcc';
+                    currentSettings.textColor = '#000000';
+                    currentSettings.fontSize = '20px';
+                    currentSettings.fontFamily = "'Arial', sans-serif";
+                    break;
+                case 'dyslexia-friendly':
+                    currentSettings.backgroundColor = '#ffffff';
+                    currentSettings.textColor = '#333333';
+                    currentSettings.fontSize = '18px';
+                    currentSettings.fontFamily = "'Comic Sans MS', cursive";
+                    break;
+            }
+            
+            // Actualizar selecciones visuales
+            updateSelections();
+            updatePreview();
+        }
+
+        // Actualizar selecciones visuales en el panel
+        function updateSelections() {
+            // Actualizar color de fondo seleccionado
+            bgColorOptions.forEach(option => {
+                if (option.getAttribute('data-color') === currentSettings.backgroundColor) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Actualizar color de texto seleccionado
+            textColorOptions.forEach(option => {
+                if (option.getAttribute('data-color') === currentSettings.textColor) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Actualizar tamaño de fuente seleccionado
+            fontSizeOptions.forEach(option => {
+                if (option.getAttribute('data-size') === currentSettings.fontSize) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Actualizar tipografía seleccionada
+            fontFamilyOptions.forEach(option => {
+                if (option.getAttribute('data-font') === currentSettings.fontFamily) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Actualizar preset seleccionado
+            presetOptions.forEach(option => {
+                if (option.getAttribute('data-preset') === currentSettings.preset) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+
+        // Restablecer a valores por defecto
+        function resetToDefault() {
+            currentSettings = {
+                backgroundColor: '#ffffff',
+                textColor: '#333333',
+                fontSize: '16px',
+                fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+                preset: 'default'
+            };
+            
+            updateSelections();
+            updatePreview();
+            
+            // Restablecer estilos del sitio
+            document.documentElement.style.setProperty('--background-color', currentSettings.backgroundColor);
+            document.documentElement.style.setProperty('--text-color', currentSettings.textColor);
+            document.documentElement.style.setProperty('--font-size', currentSettings.fontSize);
+            document.documentElement.style.setProperty('--font-family', currentSettings.fontFamily);
+            document.body.classList.remove('high-contrast', 'low-vision', 'dyslexia-friendly');
+            
+            // Eliminar configuración del localStorage
+            localStorage.removeItem('accessibilitySettings');
+            
+            // Mostrar mensaje
+            alert('Configuración restablecida a los valores por defecto');
+        }
+
+        // Cargar configuración guardada al iniciar
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedSettings = localStorage.getItem('accessibilitySettings');
+            if (savedSettings) {
+                currentSettings = JSON.parse(savedSettings);
+                
+                // Aplicar configuración guardada
+                document.documentElement.style.setProperty('--background-color', currentSettings.backgroundColor);
+                document.documentElement.style.setProperty('--text-color', currentSettings.textColor);
+                document.documentElement.style.setProperty('--font-size', currentSettings.fontSize);
+                document.documentElement.style.setProperty('--font-family', currentSettings.fontFamily);
+                
+                // Aplicar preset
+                if (currentSettings.preset !== 'default') {
+                    document.body.classList.add(currentSettings.preset);
+                }
+                
+                // Actualizar selecciones en el panel
+                updateSelections();
+            }
+            
+            updatePreview();
+        });
+
+        // Manejo de teclado para accesibilidad
+        document.addEventListener('keydown', (e) => {
+            // Cerrar panel con tecla Escape
+            if (e.key === 'Escape' && accessibilityPanel.classList.contains('active')) {
+                accessibilityPanel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
